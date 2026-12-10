@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: waseem_school
+      POSTGRES_USER: waseem
+      POSTGRES_PASSWORD: waseem_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - waseem_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://waseem:waseem_dev_only@db:5432/waseem_school
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+volumes:
+  waseem_pgdata:
