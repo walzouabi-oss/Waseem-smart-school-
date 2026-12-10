@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'pdf_book_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({
@@ -65,6 +67,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
     ];
   }
 
+  void _openBook(String title, String assetPath) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PdfBookScreen(
+          title: title,
+          assetPath: assetPath,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final grade = widget.selectedGrade;
@@ -99,6 +113,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
 
     if (selectedSubject != null) {
+      final isGradeNineMath =
+          grade == 'الصف التاسع' && selectedSubject == 'الرياضيات';
+
       return ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -114,24 +131,53 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ),
           Text(grade, style: const TextStyle(color: Colors.black54)),
           const SizedBox(height: 20),
-          const Card(
-            child: ListTile(
-              leading: Icon(Icons.menu_book),
-              title: Text('الكتب الدراسية'),
-              subtitle: Text(
-                'لم تتم إضافة ملفات كتب هذه المادة بعد.',
+
+          if (isGradeNineMath) ...[
+            const Text(
+              'الكتب الدراسية المتاحة',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.menu_book, color: Colors.blue),
+                title: const Text('كتاب الجبر'),
+                subtitle: const Text('الصف التاسع'),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => _openBook(
+                  'كتاب الجبر - الصف التاسع',
+                  'assets/books/grade9/9-Algebra.pdf',
+                ),
               ),
             ),
-          ),
-          const Card(
-            child: ListTile(
-              leading: Icon(Icons.description_outlined),
-              title: Text('الدروس والصفحات'),
-              subtitle: Text(
-                'ستظهر الدروس بعد إضافة الكتاب المعتمد.',
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.menu_book, color: Colors.blue),
+                title: const Text('كتاب الهندسة'),
+                subtitle: const Text('الصف التاسع'),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => _openBook(
+                  'كتاب الهندسة - الصف التاسع',
+                  'assets/books/grade9/9-Geometry.pdf',
+                ),
               ),
             ),
-          ),
+          ] else ...[
+            const Card(
+              child: ListTile(
+                leading: Icon(Icons.menu_book),
+                title: Text('الكتب الدراسية'),
+                subtitle: Text('سيتم إضافة كتب هذه المادة لاحقاً.'),
+              ),
+            ),
+            const Card(
+              child: ListTile(
+                leading: Icon(Icons.description_outlined),
+                title: Text('الدروس والصفحات'),
+                subtitle: Text('ستظهر الدروس بعد إضافة الكتاب المعتمد.'),
+              ),
+            ),
+          ],
         ],
       );
     }
