@@ -146,7 +146,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 trailing: const Icon(Icons.chevron_left),
                 onTap: () => _openBook(
                   'كتاب الجبر - الصف التاسع',
-                  'assets/books/grade9/9-Algebra.pdf',
+                  'assets/books/grade9/algebra/9-Algebra.pdf',
                 ),
               ),
             ),
@@ -158,7 +158,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 trailing: const Icon(Icons.chevron_left),
                 onTap: () => _openBook(
                   'كتاب الهندسة - الصف التاسع',
-                  'assets/books/grade9/9-Geometry.pdf',
+                  'assets/books/grade9/geometry/9-Geometry.pdf',
                 ),
               ),
             ),

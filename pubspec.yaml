@@ -22,5 +22,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo/
-    - assets/books/grade9/9-Algebra.pdf
-    - assets/books/grade9/9-Geometry.pdf
+    - assets/books/grade9/algebra/9-Algebra.pdf
+    - assets/books/grade9/geometry/9-Geometry.pdf
