@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
 
@@ -19,13 +18,7 @@ class PdfBookScreen extends StatelessWidget {
         title: Text(title),
         centerTitle: true,
       ),
-      body: PdfViewer.asset(
-        assetPath,
-        params: const PdfViewerParams(
-          enableTextSelection: true,
-        ),
-      ),
+      body: PdfViewer.asset(assetPath),
     );
   }
 }
-
