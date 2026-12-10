@@ -30,6 +30,9 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android .
 
+      - name: Show Flutter version
+        run: flutter --version
+        
       - name: Get packages
         run: flutter pub get
 
