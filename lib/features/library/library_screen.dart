@@ -132,7 +132,71 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Text(grade, style: const TextStyle(color: Colors.black54)),
           const SizedBox(height: 20),
 
-          if (isGradeNineMath) ...[
+          if (isGradeNineMath) ...[if (isGradeNineMath) ...[
+  const Text(
+    'الكتب الدراسية المتاحة',
+    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  ),
+  const SizedBox(height: 12),
+  Card(
+    child: ListTile(
+      leading: const Icon(Icons.menu_book, color: Colors.blue),
+      title: const Text('كتاب الجبر'),
+      subtitle: const Text('الصف التاسع'),
+      trailing: const Icon(Icons.chevron_left),
+      onTap: () => _openBook(
+        'كتاب الجبر - الصف التاسع',
+        'assets/books/grade9/algebra/9-Algebra.pdf',
+      ),
+    ),
+  ),
+  Card(
+    child: ListTile(
+      leading: const Icon(Icons.menu_book, color: Colors.blue),
+      title: const Text('كتاب الهندسة'),
+      subtitle: const Text('الصف التاسع'),
+      trailing: const Icon(Icons.chevron_left),
+      onTap: () => _openBook(
+        'كتاب الهندسة - الصف التاسع',
+        'assets/books/grade9/geometry/9-Geometry.pdf',
+      ),
+    ),
+  ),
+] else if (grade == 'الصف التاسع' &&
+    selectedSubject == 'اللغة الفرنسية') ...[
+  const Text(
+    'الكتب الدراسية المتاحة',
+    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+  ),
+  const SizedBox(height: 12),
+  Card(
+    child: ListTile(
+      leading: const Icon(Icons.menu_book, color: Colors.blue),
+      title: const Text('Imar – Livre de l’élève'),
+      subtitle: const Text('Français - 9ème année - 2025/2026'),
+      trailing: const Icon(Icons.chevron_left),
+      onTap: () => _openBook(
+        'Imar – Livre de l’élève',
+        'assets/books/grade9/french/9-French-SB-compressed.pdf',
+      ),
+    ),
+  ),
+] else ...[
+  const Card(
+    child: ListTile(
+      leading: Icon(Icons.menu_book),
+      title: Text('الكتب الدراسية'),
+      subtitle: Text('سيتم إضافة كتب هذه المادة لاحقاً.'),
+    ),
+  ),
+  const Card(
+    child: ListTile(
+      leading: Icon(Icons.description_outlined),
+      title: Text('الدروس والصفحات'),
+      subtitle: Text('ستظهر الدروس بعد إضافة الكتاب المعتمد.'),
+    ),
+  ),
+],
             const Text(
               'الكتب الدراسية المتاحة',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
