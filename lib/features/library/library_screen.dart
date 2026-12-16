@@ -132,18 +132,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Text(grade, style: const TextStyle(color: Colors.black54)),
           const SizedBox(height: 20),
 
-          if (isGradeNineMath) ...[if (isGradeNineMath) ...[
-  const Text(
-    'الكتب الدراسية المتاحة',
-    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-  ),
+         if (isGradeNineMath) ...[
+  const Text('الكتب الدراسية المتاحة'),
   const SizedBox(height: 12),
   Card(
     child: ListTile(
-      leading: const Icon(Icons.menu_book, color: Colors.blue),
       title: const Text('كتاب الجبر'),
-      subtitle: const Text('الصف التاسع'),
-      trailing: const Icon(Icons.chevron_left),
       onTap: () => _openBook(
         'كتاب الجبر - الصف التاسع',
         'assets/books/grade9/algebra/9-Algebra.pdf',
@@ -152,10 +146,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   ),
   Card(
     child: ListTile(
-      leading: const Icon(Icons.menu_book, color: Colors.blue),
       title: const Text('كتاب الهندسة'),
-      subtitle: const Text('الصف التاسع'),
-      trailing: const Icon(Icons.chevron_left),
       onTap: () => _openBook(
         'كتاب الهندسة - الصف التاسع',
         'assets/books/grade9/geometry/9-Geometry.pdf',
@@ -164,19 +155,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
   ),
 ] else if (grade == 'الصف التاسع' &&
     selectedSubject == 'اللغة الفرنسية') ...[
-  const Text(
-    'الكتب الدراسية المتاحة',
-    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-  ),
-  const SizedBox(height: 12),
+  const Text('الكتب الدراسية المتاحة'),
   Card(
     child: ListTile(
-      leading: const Icon(Icons.menu_book, color: Colors.blue),
       title: const Text('Imar – Livre de l’élève'),
-      subtitle: const Text('Français - 9ème année - 2025/2026'),
-      trailing: const Icon(Icons.chevron_left),
+      subtitle: const Text('Français - 2025/2026'),
       onTap: () => _openBook(
-        'Imar – Livre de l’élève',
+        'كتاب الفرنسية',
         'assets/books/grade9/french/9-French-SB-compressed.pdf',
       ),
     ),
@@ -184,99 +169,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 ] else ...[
   const Card(
     child: ListTile(
-      leading: Icon(Icons.menu_book),
       title: Text('الكتب الدراسية'),
-      subtitle: Text('سيتم إضافة كتب هذه المادة لاحقاً.'),
-    ),
-  ),
-  const Card(
-    child: ListTile(
-      leading: Icon(Icons.description_outlined),
-      title: Text('الدروس والصفحات'),
-      subtitle: Text('ستظهر الدروس بعد إضافة الكتاب المعتمد.'),
+      subtitle: Text('قيد التجهيز لهذه المادة.'),
     ),
   ),
 ],
-            const Text(
-              'الكتب الدراسية المتاحة',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.menu_book, color: Colors.blue),
-                title: const Text('كتاب الجبر'),
-                subtitle: const Text('الصف التاسع'),
-                trailing: const Icon(Icons.chevron_left),
-                onTap: () => _openBook(
-                  'كتاب الجبر - الصف التاسع',
-                  'assets/books/grade9/algebra/9-Algebra.pdf',
-                ),
-              ),
-            ),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.menu_book, color: Colors.blue),
-                title: const Text('كتاب الهندسة'),
-                subtitle: const Text('الصف التاسع'),
-                trailing: const Icon(Icons.chevron_left),
-                onTap: () => _openBook(
-                  'كتاب الهندسة - الصف التاسع',
-                  'assets/books/grade9/geometry/9-Geometry.pdf',
-                ),
-              ),
-            ),
-          ] else ...[
-            const Card(
-              child: ListTile(
-                leading: Icon(Icons.menu_book),
-                title: Text('الكتب الدراسية'),
-                subtitle: Text('سيتم إضافة كتب هذه المادة لاحقاً.'),
-              ),
-            ),
-            const Card(
-              child: ListTile(
-                leading: Icon(Icons.description_outlined),
-                title: Text('الدروس والصفحات'),
-                subtitle: Text('ستظهر الدروس بعد إضافة الكتاب المعتمد.'),
-              ),
-            ),
-          ],
-        ],
-      );
-    }
-
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        TextButton.icon(
-          onPressed: widget.onBackToGrades,
-          icon: const Icon(Icons.arrow_forward),
-          label: const Text('العودة إلى الصفوف'),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          grade,
-          style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        const Text('اختر المادة التي تريد دراستها:'),
-        const SizedBox(height: 16),
-        for (final subject in subjects)
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.menu_book_outlined),
-              title: Text(subject),
-              trailing: const Icon(Icons.chevron_left),
-              onTap: () => setState(() => selectedSubject = subject),
-            ),
-          ),
-        const SizedBox(height: 12),
-        const Text(
-          'قائمة المواد أولية، وسيتم تدقيقها ومطابقتها مع الكتب السورية المعتمدة عند إضافتها.',
-          style: TextStyle(color: Colors.black54),
-        ),
-      ],
-    );
-  }
-}
