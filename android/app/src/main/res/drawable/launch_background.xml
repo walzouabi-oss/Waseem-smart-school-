@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- خلفية شاشة الإقلاع: تدرّج بنفسجي-أزرق يطابق هوية التطبيق -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#5B4BDB"
+                android:endColor="#00B4DB"
+                android:angle="315" />
+        </shape>
+    </item>
+</layer-list>
