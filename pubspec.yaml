@@ -1,27 +1,26 @@
 name: waseem_smart_school
-description: Waseem Smart School - Arabic-first learning app for Android and desktop.
+description: "مدرسة وسيم الذكية — تطبيق تعليمي بالمنهاج السوري للصفوف الثالث والسابع والتاسع والحادي عشر العلمي، مع شرح وحلول وشرح صوتي واختبارات قصيرة."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
 
-
 dependencies:
   flutter:
     sdk: flutter
-  pdfrx: ^3.6.0
-   
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # الشرح الصوتي: قراءة نص الدرس بالعربية
+  flutter_tts: ^4.2.0
+  # حفظ التقدم محلياً على الجهاز
+  shared_preferences: ^2.3.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^5.0.0
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/logo/
-    - assets/books/grade9/algebra/9-Algebra.pdf
-    - assets/books/grade9/geometry/9-Geometry.pdf
-    - assets/books/grade9/french/9-French-SB-compressed.pdf
